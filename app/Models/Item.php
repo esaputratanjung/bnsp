@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 /**
  * Koleksi perpustakaan (class induk).
@@ -51,6 +52,17 @@ class Item extends Model implements Borrowable
     public function description(): string
     {
         return "{$this->creator} ({$this->year})";
+    }
+
+    /**
+     * Lokasi gambar sampul. Nama file mengikuti judul, misalnya "Clean Code" => clean-code.svg.
+     * Koleksi tanpa gambar memakai sampul umum.
+     */
+    public function coverPath(): string
+    {
+        $path = 'images/covers/'.Str::slug($this->title).'.svg';
+
+        return is_file(public_path($path)) ? $path : 'images/covers/default.svg';
     }
 
     /**

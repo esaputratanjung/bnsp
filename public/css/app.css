@@ -1,12 +1,15 @@
 :root {
     color-scheme: light;
-    --brand: #1d4e6f;
-    --text: #1c2429;
-    --muted: #55636c;
-    --line: #cfd7db;
+    --brand: #16324f;
+    --action: #1b5e8c;
+    --accent: #f2b632;
+    --text: #17242e;
+    --muted: #526370;
+    --line: #cdd7dd;
     --surface: #ffffff;
-    --page: #f3f5f6;
+    --page: #eef3f6;
     --error: #a3201d;
+    --radius: 0.5rem;
 }
 
 * {
@@ -21,18 +24,27 @@ body {
 }
 
 main {
-    max-width: 68rem;
+    max-width: 72rem;
     margin-inline: auto;
-    padding: 1.5rem 1rem 3rem;
+    padding: 2rem 1rem 3rem;
 }
 
 h1 {
     margin-block: 0 1.25rem;
-    font-size: 1.6rem;
+    font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.4rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
 }
 
 a {
-    color: var(--brand);
+    color: var(--action);
 }
 
 :focus-visible {
@@ -45,45 +57,130 @@ a {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 1.5rem;
-    padding: 0.5rem 1rem;
-    background: var(--surface);
-    border-block-end: 1px solid var(--line);
+    gap: 0.25rem 1.75rem;
+    padding: 0.5rem max(1rem, (100% - 70rem) / 2);
+    color: #ffffff;
+    background: var(--brand);
+}
+
+.topbar :focus-visible {
+    outline-color: var(--accent);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
 }
 
 .topbar nav {
     display: flex;
-    gap: 1rem;
+    gap: 1.25rem;
     margin-inline-end: auto;
 }
 
 .topbar nav a {
     padding-block: 0.75rem;
+    color: inherit;
     text-decoration: none;
+    border-block-end: 3px solid transparent;
+}
+
+.topbar nav a:hover,
+.topbar nav a[aria-current] {
+    border-color: var(--accent);
 }
 
 .topbar nav a[aria-current] {
     font-weight: 600;
-    border-block-end: 3px solid var(--brand);
 }
 
 .topbar form {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.25rem 1rem;
+}
+
+.topbar button {
+    background: transparent;
+    border-color: #8fa5b8;
+}
+
+/* Halaman masuk: form di kiri, gambar rak buku di kanan */
+.guest {
+    display: grid;
+    grid-template: auto 1fr / minmax(22rem, 2fr) 3fr;
+    min-height: 100dvh;
+    background: var(--surface);
+}
+
+.guest::after {
+    content: "";
+    grid-area: 1 / 2 / -1 / 3;
+    background: var(--brand) url("../images/rak-buku.svg") center / cover;
+}
+
+.guest .topbar {
+    padding: 1.5rem 2rem;
+    color: var(--brand);
+    background: none;
+}
+
+.guest main {
+    align-self: center;
+    justify-self: center;
+    width: 100%;
+    max-width: 28rem;
+    padding: 1rem 2rem 6rem;
+}
+
+.guest h1 {
+    margin-block-end: 0.25rem;
+}
+
+.guest form {
+    margin-block-start: 1.75rem;
+}
+
+.guest button {
+    width: 100%;
+}
+
+@media (width < 48rem) {
+    .guest {
+        grid-template: 10rem auto 1fr / 1fr;
+    }
+
+    .guest::after {
+        grid-area: 1 / 1;
+        background-position: center 55%;
+    }
+
+    .guest .topbar {
+        padding: 1.25rem 1rem 0;
+    }
+
+    .guest main {
+        align-self: start;
+        padding: 1.25rem 1rem 3rem;
+        max-width: none;
+    }
 }
 
 /* Form */
 .card {
-    padding: 1.5rem;
+    padding: clamp(1rem, 3vw, 2rem);
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
 }
 
-.narrow {
-    max-width: 26rem;
+.card .field {
+    max-width: 30rem;
 }
 
 .field,
@@ -94,7 +191,7 @@ fieldset {
 .field label,
 legend {
     display: block;
-    margin-block-end: 0.25rem;
+    margin-block-end: 0.35rem;
     font-weight: 600;
 }
 
@@ -109,9 +206,10 @@ select {
     width: 100%;
     min-height: 48px;
     padding: 0.5rem 0.75rem;
+    color: inherit;
     background: var(--surface);
-    border: 1px solid #767676;
-    border-radius: 0.375rem;
+    border: 1px solid #72808a;
+    border-radius: var(--radius);
 }
 
 .field [aria-invalid="true"] {
@@ -119,36 +217,76 @@ select {
 }
 
 fieldset {
-    max-height: 24rem;
-    overflow-y: auto;
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--line);
-    border-radius: 0.375rem;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+}
+
+/* Pilihan koleksi */
+.choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+    gap: 0.75rem;
 }
 
 .choice {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.85rem;
+    padding: 0.65rem 0.85rem;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
 }
 
-.choice label {
-    flex: 1;
-    padding-block: 0.6rem;
+.choice:hover {
+    border-color: #72808a;
+}
+
+.choice:has(:checked) {
+    background: #e6f0f7;
+    border-color: var(--action);
+}
+
+.choice:has(:disabled) {
+    color: var(--muted);
+    background: var(--page);
+    border-color: var(--line);
+    cursor: not-allowed;
+}
+
+.choice:has(:disabled) img {
+    filter: grayscale(1);
+    opacity: 0.6;
 }
 
 .choice input {
+    flex: none;
     width: 1.25rem;
     height: 1.25rem;
-    accent-color: var(--brand);
+    margin: 0;
+    accent-color: var(--action);
+}
+
+.choice img {
+    flex: none;
+    border-radius: 2px 4px 4px 2px;
+}
+
+.choice .hint {
+    display: block;
+    margin: 0;
 }
 
 .toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem;
-    margin-block-end: 1rem;
+    gap: 0.5rem 0.75rem;
+}
+
+.toolbar label {
+    font-weight: 600;
 }
 
 .toolbar input[type="search"] {
@@ -160,13 +298,20 @@ button,
 .button {
     display: inline-block;
     min-height: 48px;
-    padding: 0.65rem 1.25rem;
+    padding: 0.65rem 1.35rem;
     color: #ffffff;
+    font-weight: 600;
+    text-align: center;
     text-decoration: none;
-    background: var(--brand);
-    border: 1px solid var(--brand);
-    border-radius: 0.375rem;
+    background: var(--action);
+    border: 1px solid var(--action);
+    border-radius: var(--radius);
     cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+    background: var(--brand);
 }
 
 button:disabled {
@@ -175,13 +320,92 @@ button:disabled {
 }
 
 .button-secondary {
-    color: var(--brand);
+    color: var(--action);
     background: var(--surface);
+}
+
+.button-secondary:hover {
+    color: #ffffff;
+}
+
+/* Katalog */
+.catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(10rem, 45%), 1fr));
+    gap: 2rem 1.5rem;
+    margin: 1rem 0 2rem;
+    padding: 0;
+    list-style: none;
+}
+
+.catalog li {
+    display: grid;
+}
+
+.item {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+}
+
+.item img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    border-radius: 3px 8px 8px 3px;
+    box-shadow: 0 1px 2px rgb(22 50 79 / 0.25), 0 10px 20px -8px rgb(22 50 79 / 0.45);
+}
+
+.item h2 {
+    margin: 0.9rem 0 0.15rem;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.item footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem;
+    margin-block-start: 0.6rem;
+    font-size: 0.9rem;
+}
+
+/* Label status */
+.badge {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    color: #45535d;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background: #d9e0e5;
+    border-radius: 1rem;
+}
+
+.badge-ok {
+    color: #14532d;
+    background: #d3edda;
+}
+
+.badge-active {
+    color: #5c3d00;
+    background: #fbe6b3;
+}
+
+.badge-late {
+    color: #8a1917;
+    background: #f9d9d7;
 }
 
 /* Pesan */
 .hint {
-    margin-block: 0.25rem 0;
+    margin-block: 0.35rem 0;
     color: var(--muted);
     font-size: 0.9rem;
 }
@@ -196,17 +420,34 @@ p.error {
 
 .notice {
     padding: 0.75rem 1rem;
-    background: #e4f2e7;
-    border: 1px solid #9cc7a5;
-    border-radius: 0.375rem;
+    color: #14532d;
+    background: #d3edda;
+    border-radius: var(--radius);
 }
 
-/* Tabel */
+.empty {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    margin-block-start: 1.25rem;
+    padding: 3rem 1rem;
+    text-align: center;
+    background: var(--surface);
+    border-radius: var(--radius);
+}
+
+.empty p {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Tabel. Saat sempit, tiap baris menjadi satu blok agar tidak perlu digeser. */
 .table-wrapper {
+    container-type: inline-size;
     overflow-x: auto;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
 }
 
 table {
@@ -216,18 +457,64 @@ table {
 
 th,
 td {
-    padding: 0.75rem 1rem;
+    padding: 0.85rem 1rem;
     text-align: start;
     vertical-align: top;
-    border-block-end: 1px solid var(--line);
 }
 
-tbody tr:last-child td {
-    border-block-end: 0;
+thead th {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+tbody tr {
+    border-block-start: 1px solid var(--line);
 }
 
 td form {
     margin-block-start: 0.5rem;
+}
+
+@container (width < 48rem) {
+    table,
+    tbody,
+    tr,
+    tbody th {
+        display: block;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tbody tr {
+        padding: 1rem;
+    }
+
+    tbody tr:first-child {
+        border: 0;
+    }
+
+    tbody th {
+        padding: 0 0 0.35rem;
+        font-size: 1.1rem;
+    }
+
+    td {
+        display: grid;
+        grid-template-columns: 8.5rem 1fr;
+        justify-items: start;
+        padding: 0.25rem 0;
+    }
+
+    td::before {
+        content: attr(data-label);
+        color: var(--muted);
+    }
+
+    td form {
+        grid-column: 2;
+    }
 }
 
 /* Halaman */
@@ -248,5 +535,5 @@ td form {
 
 .pagination .active {
     font-weight: 700;
-    border-block-end: 3px solid var(--brand);
+    border-block-end: 3px solid var(--action);
 }

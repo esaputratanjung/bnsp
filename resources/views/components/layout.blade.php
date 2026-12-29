@@ -6,13 +6,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title }} – {{ config('app.name') }}</title>
+    <link rel="icon" href="{{ asset('images/logo.svg') }}" type="image/svg+xml">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <script src="{{ asset('js/app.js') }}" defer></script>
 </head>
-<body>
-    @auth
-        <header class="topbar">
-            <strong>{{ config('app.name') }}</strong>
+<body @guest class="guest" @endguest>
+    <header class="topbar">
+        <p class="brand">
+            <img src="{{ asset('images/logo.svg') }}" alt="" width="36" height="36">
+            {{ config('app.name') }}
+        </p>
+        @auth
             <nav aria-label="Menu utama">
                 <a href="{{ route('catalog') }}" @if (request()->routeIs('catalog')) aria-current="page" @endif>Katalog</a>
                 @can('manage-loans')
@@ -22,10 +26,10 @@
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
                 <span>{{ auth()->user()->name }} ({{ auth()->user()->role->label() }})</span>
-                <button type="submit" class="button-secondary">Keluar</button>
+                <button type="submit">Keluar</button>
             </form>
-        </header>
-    @endauth
+        @endauth
+    </header>
 
     <main>
         <h1>{{ $title }}</h1>

@@ -76,9 +76,16 @@ Membuat ulang di komputer lain, setelah `composer install` dan `.env` siap denga
 | `app/Models` | Class data: `Item` (`Book`, `Magazine`), `Loan`, `User` |
 | `app/Services` | Aturan bisnis peminjaman |
 | `app/Http` | Controller dan validasi |
+| `resources/views`, `public` | Tampilan, CSS, dan gambar |
 | `structured` | Program terstruktur dengan prosedur, fungsi, array, dan file |
 | `tests` | Uji unit dan uji fitur |
 | `docs` | Dokumen uji kompetensi |
+
+## Gambar
+
+Ilustrasi di `public/images` dibuat khusus untuk proyek ini, bukan sampul asli buku atau majalah.
+Menambah sampul: simpan SVG di `public/images/covers` dengan nama sesuai judul, misalnya `clean-code.svg`.
+Koleksi tanpa gambar memakai `default.svg`.
 
 ## Dokumen
 

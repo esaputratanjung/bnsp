@@ -33,22 +33,25 @@
 
         <fieldset aria-describedby="items-error">
             <legend>Koleksi yang dipinjam</legend>
-            @foreach ($items as $item)
-                <div class="choice">
-                    <input type="checkbox" id="item-{{ $item->id }}" name="item_ids[]" value="{{ $item->id }}"
-                        @checked(in_array($item->id, (array) old('item_ids', []))) @disabled(! $item->isAvailable())>
-                    <label for="item-{{ $item->id }}">
-                        {{ $item->title }}
-                        <span class="hint">{{ $item->typeLabel() }}, {{ $item->isAvailable() ? "stok {$item->stock}" : 'habis' }}</span>
+            <div class="choices">
+                @foreach ($items as $item)
+                    <label class="choice">
+                        <input type="checkbox" name="item_ids[]" value="{{ $item->id }}"
+                            @checked(in_array($item->id, (array) old('item_ids', []))) @disabled(! $item->isAvailable())>
+                        <img src="{{ asset($item->coverPath()) }}" alt="" width="40" height="60">
+                        <span>
+                            {{ $item->title }}
+                            <span class="hint">{{ $item->typeLabel() }}, {{ $item->isAvailable() ? "stok {$item->stock}" : 'habis' }}</span>
+                        </span>
                     </label>
-                </div>
-            @endforeach
+                @endforeach
+            </div>
         </fieldset>
         @if ($errors->hasAny(['item_ids', 'item_ids.*']))
             <p class="error" id="items-error">{{ $errors->first('item_ids') ?: $errors->first('item_ids.*') }}</p>
         @endif
 
         <button type="submit">Simpan peminjaman</button>
-        <a href="{{ route('loans.index') }}">Batal</a>
+        <a href="{{ route('loans.index') }}" class="button button-secondary">Batal</a>
     </form>
 </x-layout>

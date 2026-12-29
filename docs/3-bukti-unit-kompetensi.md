@@ -67,7 +67,7 @@ Program: `php structured/catalog.php`
 | KUK | Bukti |
 |---|---|
 | 1.1 Unit reuse | Tabel di atas |
-| 1.2 Keuntungan efisiensi | Kode sendiri 856 baris, komponen dipakai ulang 104.703 baris: 99,2% tidak perlu ditulis |
+| 1.2 Keuntungan efisiensi | Kode sendiri 868 baris, komponen dipakai ulang 104.703 baris: 99,2% tidak perlu ditulis |
 | 1.3 Lisensi | `composer licenses`: MIT, BSD-3-Clause, Apache-2.0 (semua boleh dipakai) |
 | 2.1 Ketergantungan | `composer.json`, `composer show --tree` |
 | 2.2 Tidak obsolete | `composer outdated --direct`, `composer audit` |

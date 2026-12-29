@@ -20,7 +20,7 @@ class CatalogController extends Controller
 
         return view('catalog', [
             'keyword' => $keyword,
-            'items' => Item::search($keyword)->orderBy('title')->paginate(10)->withQueryString(),
+            'items' => Item::search($keyword)->orderBy('title')->paginate(12)->withQueryString(),
         ]);
     }
 }

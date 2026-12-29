@@ -38,6 +38,16 @@ class CatalogTest extends TestCase
         $this->get('/?q=tidakada')->assertSee('Koleksi tidak ditemukan.');
     }
 
+    public function test_item_shows_its_cover_or_the_default_cover(): void
+    {
+        Item::factory()->create(['title' => 'Laskar Pelangi']);
+        Item::factory()->create(['title' => 'Judul Tanpa Gambar']);
+
+        $this->actingAs(User::factory()->create())
+            ->get('/')
+            ->assertSeeInOrder(['covers/default.svg', 'Judul Tanpa Gambar', 'covers/laskar-pelangi.svg', 'Laskar Pelangi']);
+    }
+
     public function test_item_title_is_escaped(): void
     {
         Item::factory()->create(['title' => '<script>alert(1)</script>']);

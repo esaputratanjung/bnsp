@@ -1,5 +1,7 @@
 <x-layout title="Masuk">
-    <form action="{{ route('login') }}" method="POST" class="card narrow">
+    <p class="hint">Masuk untuk melihat katalog koleksi perpustakaan.</p>
+
+    <form action="{{ route('login') }}" method="POST">
         @csrf
 
         <div class="field">

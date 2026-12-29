@@ -28,14 +28,15 @@ php artisan test
 | 4 | Tulis, baca, urut, dan file rusak | Data sama; file rusak = eksepsi | `Unit/StructuredCatalogTest` | Lulus |
 | 5 | Masuk benar, sandi salah, 6 kali mencoba | Masuk; ditolak; diblokir | `Feature/LoginTest` | Lulus |
 | 6 | Tamu membuka katalog | Diarahkan ke halaman masuk | `Feature/CatalogTest` | Lulus |
-| 7 | Katalog urut judul, pencarian, judul berisi `<script>` | Urut; tersaring; tampil sebagai teks | `Feature/CatalogTest` | Lulus |
+| 7 | Katalog urut judul, pencarian, gambar sampul, judul berisi `<script>` | Urut; tersaring; sampul sesuai judul atau sampul umum; tampil sebagai teks | `Feature/CatalogTest` | Lulus |
 | 8 | Anggota membuka halaman petugas | Ditolak (403) | `Feature/LoanTest` | Lulus |
 | 9 | Petugas meminjamkan dua koleksi | Tersimpan, stok berkurang | `Feature/LoanTest` | Lulus |
 | 10 | Salah satu koleksi habis | Tidak ada data yang berubah | `Feature/LoanTest` | Lulus |
 | 11 | Enam variasi input salah | Ditolak dengan pesan | `Feature/LoanTest` | Lulus |
 | 12 | Tombol kembali ditekan dua kali | Stok bertambah sekali saja | `Feature/LoanTest` | Lulus |
 
-Hasil 28-12-2026: **34 tes, 103 pemeriksaan, semua lulus** di SQLite dan di MySQL 8.4.
+Hasil 29-12-2026, setelah tampilan diperbarui: **35 tes, 104 pemeriksaan, semua lulus** di SQLite.
+Hasil 28-12-2026, sebelum tampilan diperbarui: 34 tes lulus di SQLite dan di MySQL 8.4.
 
 ## 3. Uji performa database
 

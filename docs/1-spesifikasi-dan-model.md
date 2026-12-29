@@ -55,6 +55,7 @@ classDiagram
         -TYPES array$
         #fillable array
         +newFromBuilder() Item
+        +coverPath() string
         #search(query, keyword) void
     }
     class Loan {
